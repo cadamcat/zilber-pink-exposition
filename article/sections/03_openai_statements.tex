@@ -1,0 +1,63 @@
+\section{OpenAI's theorems and Lean statements}
+\label{sec:openai-statements}
+
+\subsection{The prose theorems (December and September 2026)}
+\label{subsec:oai-prose}
+
+OpenAI's primary claim for mixed Shimura varieties is the 156-page manuscript \emph{Effective Zilber--Pink for mixed Shimura varieties} (11~December 2026)~\cite{OpenAI2026Mixed}. Working over $\CC$ with Pink's full definition of mixed Shimura data~\cite[Definition~2.1]{Pink1990} (including pure data, with no extra hypothesis on the center or rationality of the weight), it defines the degree sum $\sigma(Y) = \sum_{Z \in O(Y)} \deg Z$ over all optimal subvarieties of a locally closed $Y \subseteq S$ using projective closures~\ezpcite{§1, p.~1}{16-41}~\LPaper. Its two main theorems are:
+
+\begin{theorem}[OpenAI Dec.~2026, {\ezpcite{Theorem~1.1, p.~1}{43-49}}]\label{thm:oai-11}
+\LPaper{} Fix a complex mixed Shimura variety $S$ and a locally closed embedding in projective space. There is a recursive function $F_S$ such that for every irreducible locally closed complex $Y \subseteq S$ of degree at most $d$,
+\[
+  \sum_{Z \in O(Y)} \deg Z \le F_S(d).
+\]
+\end{theorem}
+
+\begin{theorem}[OpenAI Dec.~2026, {\ezpcite{Theorem~1.2, p.~2}{55-60}}]\label{thm:oai-12}
+\LPaper{} Fix a connected mixed Shimura variety $S$ at congruence level with a locally closed projective embedding over $\QQbar$ on its canonical model. Let $X \subseteq S$ be locally closed, possibly reducible, given by a finite Boolean combination of polynomial equations over a number field. One can list all its complex optima, their defects, and their special closures, giving the varieties over $\QQbar$.
+\end{theorem}
+
+The manuscript notes that for a fixed algebraic embedding, both procedures take as fixed auxiliary input a finite record of canonical periods on a smooth level cover (constructed in \ezpcite{Proposition~6.8, p.~21}{1038-1040}), and that it provides no algorithm to recognize the Shimura structure from arbitrary equations~\ezpcite{§1, pp.~1--2}{16-71}~\LPaper. It does \emph{not} state or prove the semiabelian case of Conjecture~\ref{conj:mathdb}; semiabelian varieties appear only in the historical overview~\ezpcite{§1.1, p.~2}{72-75}.
+
+Instead, OpenAI had released an earlier 44-page preprint, \emph{The abelian Zilber--Pink conjecture} (24~September 2026)~\cite{OpenAI2026Abelian}, which proves finiteness of maximal atypical subvarieties for abelian varieties over $\QQbar$ by an unrelated Diophantine method (summarized in Section~\ref{subsec:oai-abelian}). Its main results are:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Maximal atypical finiteness over $\QQbar$}~\azpcite{Theorem~1.1, p.~2}{66-71}~\LPaper: For every number field $K$, every abelian variety $A/K$, and every irreducible closed subvariety $X \subseteq A_{\overline{K}}$, there are only finitely many maximal atypical subvarieties of $X$ in $S = \langle X \rangle_{\mathrm{sp}}$. (Ineffective; no uniform or explicit bound.)
+  \item \textbf{Universal non-density over $\QQbar$}~\azpcite{Theorem~1.2, p.~2}{84-87}~\LPaper: If $A/\QQbar$ is an abelian variety and $X \subseteq A$ is irreducible and contained in no proper torsion coset, then $X \cap A^{[\dim X + 1]}$ is not Zariski dense in $X$.
+  \item \textbf{Finite-rank translated intersections}~\azpcite{Corollary~1.3, p.~3}{95-103}~\LPaper: If $\Gamma \subseteq A(\QQbar)$ has finite $\QQ$-rank and $X \subseteq A$ (of dimension $d$) lies in no translate of a proper algebraic subgroup, then $X(\QQbar) \cap (A^{[d+1]}(\QQbar) + \Gamma)$ is not Zariski dense in $X$ (and finite when $d=1$).
+\end{itemize}
+The preprint itself states results only over $\QQbar$. Barroero and Dill~\cite{BarroeroDill2022} proved that the Zilber--Pink conjecture for complex abelian varieties follows from the case of abelian varieties over $\QQbar$~\LClassical, so if the September theorem holds, the complex abelian case follows as well~\LInterp. Semiabelian varieties with nontrivial toric part $\GG_m^r$ remain uncovered. The September result has no Lean formalization in \texttt{openai/math}.
+
+\subsection{The Lean comparator statements}
+\label{subsec:oai-lean}
+
+In \texttt{openai/math} (commit \texttt{25d68c07}, 19~December 2026), the comparator file \texttt{lean/Comparator\-Challenges/Effective\-ZilberPink.json} selects two theorems in the namespace \texttt{OAI.Algebraic\-Geometry.ZilberPink.Effective}, permitting only Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with solution module \texttt{OAI.Algebraic\-Geometry.ZilberPink.Effective\-Theorems}~\LLean. Extracted verbatim from \texttt{lean/ComparatorChallenges/EffectiveZilberPink.lean} (lines 1002--1027):
+
+\inputlean{oai_theorems.lean}
+
+These two theorems formalize Theorems~\ref{thm:oai-11} and~\ref{thm:oai-12} respectively. We read the comparator file (1,029 lines) in full; its predicates mean the following~\LLean,~\LInterp:
+
+\paragraph{Varieties, Zariski topology, and optimality.}
+\texttt{Variety S} packages the complex points of a reduced separated finite-type $\CC$-scheme (\texttt{SchFT ℂ}) together with a homeomorphism to its complex points in the analytic topology (\texttt{complexTopology}). From this it defines the Zariski topology (\texttt{zariskiTopology}), closed/open/irreducible/locally-closed predicates (\texttt{ZC}, \texttt{ZO}, \texttt{ZI}, \texttt{ZLC}), and Krull dimension (\texttt{dimZ}). \texttt{Form S} encodes a descent of the scheme model to $\QQbar$ (\texttt{qbar}). Extracted verbatim from lines 642--662:
+
+\inputlean{oai_optimal.lean}
+
+Crucially, \texttt{SpecialSpec special} is part of the \emph{conclusion} of both theorems, not a hypothesis: the theorem asserts that special subvarieties are closed and irreducible and that every irreducible subset has a least special closure~\LLean. \texttt{Optimal} matches Habegger--Pila's definition verbatim (comparing defects as integers).
+
+\paragraph{Pink mixed Shimura data and adelic levels.}
+\texttt{QGrp} represents a linear algebraic group over $\QQ$ as a Zariski-closed, $\mathrm{Gal}(\CC/\QQ)$-invariant subgroup of $\GL_n(\CC)$. \texttt{Datum} formalizes Pink's Definition~2.1~\cite{Pink1990}: a connected $\QQ$-group $P$, a closed $\QQ$-defined normal subgroup $U \le W = R_u(P)$, a homogeneous $P(\RR)U(\CC)$-space $X$ with quotient topology, and an equivariant finite-fiber map $h : X \to \Hom(\mathbb{S}_{\CC}, P_{\CC})$ satisfying \texttt{Good} at one point (hence everywhere by equivariance): reality modulo $U$ (\texttt{real\_mod}), centrality of the weight modulo $W$ (\texttt{central}), allowed Hodge types $p,q \ge -1$, $p+q \le 0$ (\texttt{Types}), exact weight filtration $W_{-2}=\Lie U$, $W_{-1}=\Lie W$, $W_0=\Lie P$ (\texttt{Weights}), the rational mixed Hodge condition (\texttt{MHS}; that this clause is redundant is stated as \texttt{Pink.HodgeReading} in \texttt{Interpretation.lean} and proved in \texttt{Assembly/Interpretation.lean}), Cartan involution and no compact $\QQ$-factor on $(P/W)^{\mathrm{ad}}$ (\texttt{pure\_adj}), and Pink's clause~(viii) that the center of $P/W$ acts on $U$ and $W/U$ through an almost direct product of a $\QQ$-split torus and a torus compact at $\infty$ (\texttt{throughU}, \texttt{throughV})~\LLean,~\LInterp. \texttt{AdelicPoints} specifies $G(\Af)$ by the rational defining equations of $G$ (and is proved unique in \texttt{EffectiveTheorems.lean :: AdelicPoints.unique}); \texttt{Level A D} is a compact open subgroup $K \le P(\Af)$ (i.e., a congruence level).
+
+\paragraph{Spaces, the global \texttt{System}, and \texttt{Mixed}.}
+A \texttt{Space A D K} is a normal quasi-projective $\CC$-variety whose points realize the double quotient $P(\QQ) \backslash (X \times P(\Af) / K)$ via a holomorphic quotient map \texttt{proj} that is a local biholomorphism onto smooth points wherever it is a local homeomorphism. Rather than taking a single \texttt{Space} as input, however, OpenAI's comparator requires a global \texttt{System A} (extracted verbatim from lines 877--896 and 934--946):
+
+\inputlean{oai_system.lean}
+
+\inputlean{oai_mixed.lean}
+
+Special subvarieties (\texttt{System.Special}) are images of connected components of \texttt{s.S e.D e.K} under a subdatum embedding \texttt{e.f} followed by a Hecke translation \texttt{e.r} (\texttt{FromSub}). On our reading this matches Pink's definition~\cite[p.~1]{Pink2005Preprint}~\LInterp. \texttt{Mixed S special} pins the predicate \texttt{special} via $\leftrightarrow$ and allows $S$ to be any clopen union of connected components of \texttt{s.S D K} (including the entire $M_K(P,X)$). \texttt{CanonicalModel} adds \texttt{Canonical s D}, which requires $\QQbar$-forms at all levels making Hecke maps and maps from torus subdata $\QQbar$-algebraic; this omits the reflex-field Galois reciprocity law of Pink~\cite[Definition~11.5]{Pink1990}, making the hypothesis slightly \emph{weaker} (and hence the theorem slightly stronger) than full canonical models over the reflex field~\LInterp.
+
+\paragraph{Projective degrees, computability, and the \texttt{System} bottleneck.}
+\texttt{ProjectiveImmersion j} is a locally closed immersion $S \hookrightarrow \PP^{n-1}_{\CC}$; \texttt{degree} computes $(\dim)!\cdot (\text{leading coeff})$ of the Hilbert polynomial of the reduced projective closure (stated in \texttt{Interpretation.lean} and proved in OpenAI's source as \texttt{interpretation} in \texttt{Assembly/Interpretation.lean}). \texttt{FormulaCode} encodes Boolean combinations of polynomial equations with isolated $\QQbar$ coefficients (\texttt{AlgCode}), and \texttt{Computable} is Mathlib's standard Turing computability predicate. Notice two structural facts~\LLean,~\LInterp:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{What is computable:} In both theorems, the variety $S$ and projective immersion $j$ are fixed \emph{before} the computable function $F$ or $f$ is chosen. Thus computability is uniform in $d$ (resp.\ in the input equations \texttt{p : FormulaCode}), with the finite period record of $(S, j)$ baked into $F$ or $f$, and no explicit growth or runtime bound is asserted.
+  \item \textbf{No \texttt{System} is constructed in Lean:} A term of type \texttt{System A} requires algebraic normal quasi-projective models for \emph{every} Pink datum $D$ (including exceptional types $E_6, E_7$ and all mixed data) and \emph{every} compact open level $K$, together with algebraic Hecke and functorial maps. The mathematical ingredients are theorems of Baily--Borel~\cite{BailyBorel1966}, Borel~\cite{Borel1972}, and Pink~\cite[Proposition~9.24, Remark~9.26]{Pink1990}~\LClassical. We expect that they supply every field of the Lean structures, so that a \texttt{System} exists; that matching is ours~\LInterp. In \texttt{openai/math}, however, no term of type \texttt{Effective.System} or \texttt{Pink.System} is ever constructed (the only terms are format conversions \texttt{System.original} and \texttt{system} in \texttt{EffectiveTheorems.lean}; the only model-existence interface elsewhere in the repository, \texttt{Jets.Models} in \texttt{MixedTate/Jets/Level.lean}, builds only smooth $\QQbar$-models of free-level quotients of rational Lie-subalgebra slices of Siegel space)~\LLean. Moreover, the internal proof genuinely invokes \texttt{System} at product data (\texttt{Pink/DatumPair.lean :: pair}) for the power construction of Theorem~\ref{thm:oai-11}. Consequently, in Lean today, neither \texttt{computable\_degree\_bound} nor \texttt{computable\_optimal\_listing} can be instantiated on any concrete variety, not even $\GG_m^n$, $Y(1)^n$, or $\calA_g$~\LInterp.
+\end{enumerate}

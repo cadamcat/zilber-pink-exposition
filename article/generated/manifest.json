@@ -1,0 +1,107 @@
+[
+  {
+    "output": "oai_theorems.lean",
+    "source_rel": "lean/ComparatorChallenges/EffectiveZilberPink.lean",
+    "start_line": 1002,
+    "end_line": 1027,
+    "sha256": "d479c466da8553dc5eb2aaadfb11eb47df16193a15881b401b26a740109762b7"
+  },
+  {
+    "output": "oai_system.lean",
+    "source_rel": "lean/ComparatorChallenges/EffectiveZilberPink.lean",
+    "start_line": 877,
+    "end_line": 896,
+    "sha256": "ed1d3474d59f200dda3a8513838845c038022fbf2c581bf13c55282507763e51"
+  },
+  {
+    "output": "oai_mixed.lean",
+    "source_rel": "lean/ComparatorChallenges/EffectiveZilberPink.lean",
+    "start_line": 934,
+    "end_line": 946,
+    "sha256": "687045e404fa1c0cdf940cb25a73f7ece960bc419ff8de26df3a25f9f0e6bec2"
+  },
+  {
+    "output": "oai_optimal.lean",
+    "source_rel": "lean/ComparatorChallenges/EffectiveZilberPink.lean",
+    "start_line": 642,
+    "end_line": 662,
+    "sha256": "d9b96669b987cfda3a28fe1154ea2d4b44da79ffe5dfa2ff57e8987bad9027d0"
+  },
+  {
+    "output": "alp_conjecture_top.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 310,
+    "end_line": 311,
+    "sha256": "43d6b4126d2e09e5265870449f216d22051b6102a6739bd004162e3d1b0a0c8f"
+  },
+  {
+    "output": "alp_pure_zp.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 97,
+    "end_line": 106,
+    "sha256": "65857c52cd25f4efd598d6894f3e376bca6daee7a8d9ea98cf96d948b91adba4"
+  },
+  {
+    "output": "alp_pure_datum.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 28,
+    "end_line": 33,
+    "sha256": "228f36b4686b6beacba856d5b768db8896661c645bdc2fcd828a92fd43e6008f"
+  },
+  {
+    "output": "alp_pure_special.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 75,
+    "end_line": 80,
+    "sha256": "f10f97a3273010f869d574b367982a16b006c910c2579c89d2e0e09ddefda8f1"
+  },
+  {
+    "output": "alp_mixed_datum.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 173,
+    "end_line": 196,
+    "sha256": "5e568867cdd2795c2ff2a69d402579b403f0a78c59fe062b509b4f67761ccfcf"
+  },
+  {
+    "output": "alp_mixed_special_zp.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 231,
+    "end_line": 243,
+    "sha256": "289b486fb7fefd0c6797cef11b4da42462a019c578a1568091c9078f1c235e72"
+  },
+  {
+    "output": "alp_pure_effective_bound.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 268,
+    "end_line": 269,
+    "sha256": "1a2ebbd5d6db1ee3cbb1c6692c0a4d6155e9f81d6ada4dcaca8fcabf30832706"
+  },
+  {
+    "output": "alp_mixed_effective_bound.lean",
+    "source_rel": "statements/ZilberPinkConjecture.lean",
+    "start_line": 305,
+    "end_line": 306,
+    "sha256": "0ea265036b27be784bdf89f6ec5c51aa2c7fd079f16e09b764e8ad83b782b433"
+  },
+  {
+    "output": "alp_heights_top.lean",
+    "source_rel": "statements/ZilberPinkHeights.lean",
+    "start_line": 392,
+    "end_line": 393,
+    "sha256": "dd54d0db6c6df93767946a38ad9f318d2ada7c8a5386965020ff62fa5896931e"
+  },
+  {
+    "output": "alp_pure_heights.lean",
+    "source_rel": "statements/ZilberPinkHeights.lean",
+    "start_line": 310,
+    "end_line": 323,
+    "sha256": "2d86bfe1cb4577b0542784e2bc60f419427a4426d528fc5f40b71d26fd21fb8a"
+  },
+  {
+    "output": "alp_mixed_heights.lean",
+    "source_rel": "statements/ZilberPinkHeights.lean",
+    "start_line": 385,
+    "end_line": 388,
+    "sha256": "ba55516694e175ba2dd731d69b3a3e2b302bb9bbf80bbe9d1f4a410972bd8251"
+  }
+]

@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont = STIXTwoText-Bold.otf,
+  ItalicFont = STIXTwoText-Italic.otf,
+  BoldItalicFont = STIXTwoText-BoldItalic.otf
+]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont{DejaVuSansMono.ttf}[
+  Scale=0.80,
+  BoldFont = DejaVuSansMono-Bold.ttf
+]
+
+\usepackage{newunicodechar}
+\newunicodechar{∣}{\ensuremath{\mid}}
+\newunicodechar{⊓}{\ensuremath{\sqcap}}
+\newunicodechar{⬝}{\ensuremath{\cdot}}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,parsep=0pt,topsep=3pt}
+\usepackage{xcolor}
+\usepackage{fvextra}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.65em}{0.2em}
+\titlespacing*{\paragraph}{0pt}{0.45em}{0.5em}
+
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\ExplSyntaxOn
+\let\origtexttt\texttt
+\RenewDocumentCommand{\texttt}{m}{%
+  \origtexttt{%
+    \tl_set:Nn \l_tmpa_tl { #1 }
+    \tl_replace_all:Nnn \l_tmpa_tl { . } { .\allowbreak }
+    \tl_replace_all:Nnn \l_tmpa_tl { / } { /\allowbreak }
+    \tl_replace_all:Nnn \l_tmpa_tl { \_ } { \_\allowbreak }
+    \tl_replace_all:Nnn \l_tmpa_tl { , } { ,\allowbreak }
+    \tl_use:N \l_tmpa_tl
+  }%
+}
+\ExplSyntaxOff
+
+\emergencystretch=1.8em
+
+\DefineVerbatimEnvironment{leanblock}{Verbatim}{%
+  fontsize=\scriptsize,
+  baselinestretch=0.90,
+  breaklines=true,
+  breakanywhere=false,
+  frame=single,
+  framesep=2.5pt,
+  framerule=0.4pt,
+  rulecolor=\color{black!25},
+  xleftmargin=0.3em,
+  xrightmargin=0.3em
+}
+\newcommand{\inputlean}[1]{%
+  \vspace{-0.2em}%
+  \VerbatimInput[fontsize=\scriptsize,baselinestretch=0.90,breaklines=true,breakanywhere=false,frame=single,framesep=2.5pt,framerule=0.4pt,rulecolor=\color{black!25},xleftmargin=0.3em,xrightmargin=0.3em]{generated/#1}%
+  \vspace{-0.2em}%
+}
+
+\providecommand{\sourcepath}[1]{}
+\newcommand{\ezpcite}[2]{\cite[#1]{OpenAI2026Mixed}\sourcepath{EZP:#2}}
+\newcommand{\azpcite}[2]{\cite[#1]{OpenAI2026Abelian}\sourcepath{AZP:#2}}
+
+\newcommand{\lbl}[1]{\textup{[\textit{#1}]}}
+\newcommand{\LClassical}{\lbl{Classical}}
+\newcommand{\LPaper}{\lbl{Paper claim}}
+\newcommand{\LLean}{\lbl{Stated in the Lean source}}
+\newcommand{\LChecker}{\lbl{Reported by the checker}}
+\newcommand{\LInterp}{\lbl{Interpretation}}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAA}{\mathbb{A}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\QQbar}{\overline{\mathbb{Q}}}
+\newcommand{\Af}{\mathbb{A}_f}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\frakw}{\mathfrak{w}}
+\newcommand{\fraku}{\mathfrak{u}}
+\newcommand{\frakv}{\mathfrak{v}}
+\newcommand{\frakh}{\mathfrak{h}}
+\newcommand{\frakk}{\mathfrak{k}}
+\newcommand{\frakG}{\mathfrak{G}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\ack}{\operatorname{ack}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rk}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1.1em}
+\setcounter{tocdepth}{1}
+
+\title{\textbf{The Zilber--Pink conjecture and the December 2026 proof claims}\\[0.35em]
+\large Formal statements, definitional equivalence, and proof architectures}
+\author{Yao Xu}
+\date{Version 1.0, 24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In December 2026 two proof claims were announced for effective forms of the Zilber--Pink conjecture for mixed Shimura varieties: a 156-page manuscript and accompanying Lean~4 formalization by OpenAI (11 December 2026, preceded by a 44-page preprint on the abelian case over $\QQbar$ on 24 September 2026), and a Lean-only development by Levent Alpöge, an anonymous collaborator, and Claude (statements published 7 December 2026, proofs released 12 December 2026). MathDB records the Zilber--Pink conjecture (entry~\#316098) as open with solution reported, with the caveat that ``the recent claims may concern definitions not yet shown equivalent to the standard ones.'' MathDB asks for a proof for all semiabelian varieties and all mixed Shimura varieties. This exposition compares both formal statements with MathDB's formulation and lists the definitional gaps we found, saying for each what the literature supplies and what rests only on our own unrefereed sketch. It then surveys OpenAI's proof strategy and the structure of the Alpöge--anonymous--Claude Lean development as read from its source, and separates established literature, manuscript claims, Lean source statements, external checker reports, and mathematical interpretations. Our contribution is this exposition alone; we did not author, build, or kernel-check either proof.
+\end{abstract}
+
+{\small
+\renewcommand{\baselinestretch}{0.95}\selectfont
+\tableofcontents
+}
+
+\input{sections/01_intro}
+\input{sections/02_problem_history}
+\input{sections/03_openai_statements}
+\input{sections/04_alpoge_statements}
+\input{sections/05_correspondence}
+\input{sections/06_openai_proofs}
+\input{sections/07_alpoge_architecture}
+\input{sections/08_status_caveats}
+
+{\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{alpha}
+\bibliography{refs}
+}
+
+\medskip
+\noindent\textit{Prepared with the assistance of AI.}
+
+\end{document}

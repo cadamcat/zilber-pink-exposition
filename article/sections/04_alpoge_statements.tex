@@ -1,0 +1,98 @@
+\section{The Alpöge--anonymous--Claude Lean statements}
+\label{sec:alpoge-statements}
+
+Unlike OpenAI's development, the Alpöge--anonymous--Claude release~\cite{Alpoge2026} has no prose paper. Its Zilber--Pink results are specified entirely by two self-contained Lean~4 statement files published on 7~December 2026: \texttt{statements/ZilberPinkConjecture.lean} (315 lines) and \texttt{statements/ZilberPinkHeights.lean} (397 lines), depending only on Mathlib~\LLean. Rather than assuming an abstract system of algebraic models, both files encode Shimura varieties directly from integral Lie lattices, period domains inside real or complex Lie algebras, and zero loci of bounded-norm automorphic or Jacobi forms. Below we extract the top-level statements verbatim and translate each of the seven conjuncts into standard mathematical language.
+
+\subsection{\texttt{ZilberPinkConjecture.Statement}: qualitative Zilber--Pink and weight bounds}
+\label{subsec:alp-conj}
+
+Extracted verbatim from \texttt{statements/ZilberPinkConjecture.lean} (lines 310--311):
+
+\inputlean{alp_conjecture_top.lean}
+
+\subsubsection{Conjunct 1: \texttt{PureShimura.ZilberPink}}
+\label{subsubsec:alp-pure-zp}
+
+The pure Shimura setup (\texttt{ZilberPinkConjecture.lean}, lines 15--107) begins with a \texttt{LieLattice n}: structure constants $c_i \in M_n(\ZZ)$ ($i \in \mathrm{Fin}\,n$) satisfying antisymmetry and the Jacobi identity, defining a $\ZZ$-Lie lattice $L \subset \frakg_{\QQ} = \QQ^n$ with adjoint matrices $\ad_R(x) = \sum_i x_i c_i$ and Killing matrix $B_{ij} = \operatorname{Tr}(c_i c_j)$~\LLean. Extracted verbatim from lines 28--33, 75--80, and 97--106:
+
+\inputlean{alp_pure_datum.lean}
+\inputlean{alp_pure_special.lean}
+\inputlean{alp_pure_zp.lean}
+
+\paragraph{Mathematical meaning.}
+\LInterp{} Let $J \in \frakg_{\RR}$ satisfy $(\ad J)^3 = -\ad J$ and $-B\bigl(1 + 2(\ad J)^2\bigr) > 0$. Positive definiteness forces the Killing form $B$ to be nondegenerate, so $\frakg_{\QQ}$ is a \emph{semisimple} $\QQ$-Lie algebra (the Lie algebra of an adjoint $\QQ$-group $G^{\mathrm{ad}}$). The operator $\theta_J = 1 + 2(\ad J)^2$ is a Cartan involution with compact $+1$-eigenspace $\frakk_J = \ker(\ad J)$ and noncompact $-1$-eigenspace $\frakp_J = \operatorname{im}(\ad J)$; $\ad J$ induces a complex structure on $\frakp_J$ (and vanishes on any compact simple ideal of $\frakg_{\RR}$, where $-B > 0$ already holds). Thus \texttt{hermitianDomain L J₀} $= X^+$ is the connected Hermitian symmetric domain of noncompact type through $J_0$, of complex dimension $d = \frac{1}{2}\rk(\ad J_0)$.
+
+An \texttt{Arithmetic} subgroup $\Gamma \le \GL_n(\ZZ)$ is a finite-index subgroup of $\Aut^+(L)$, the group of Lie-lattice automorphisms preserving $X^+$. A \texttt{FrameMatrix} $B \in M_{n \times d}(\CC)$ at $J \in X^+$ (\texttt{IsFrame}) is a basis of the $+i$-eigenspace of $\ad J$ in $\frakg_{\CC}$. In the complex structure for which this eigenspace varies holomorphically with $J$, the Killing form identifies it with the holomorphic \emph{cotangent} space $T_J^* X^+$, so $B$ is a cotangent frame. (For $\mathfrak{sl}_2$ the eigenvector at $\tau$ is $(\tau,1)^{T}(1,-\tau)$, which transforms like $d\tau$.) A weight-$k$ form (\texttt{IsForm L J₀ Γ k f}) is a holomorphic function $f$ on the cotangent frame bundle transforming by $f(Bg) = (\det g)^{-k} f(B)$ (so $f$ is a section of $\omega_{X^+}^{\otimes k}$), invariant under $\Gamma$, and satisfying
+\[
+  \|f(B)\|^2 \cdot \bigl|\det(B^H K_{\CC} B)\bigr|^k \le C
+\]
+for some constant $C \in \RR$. Since $B^H K_{\CC} B$ is the Gram matrix of $B$ for the invariant Hermitian metric given by the Killing form, this boundedness condition is boundedness of the Petersson norm: for $k > 0$, \texttt{IsForm} selects \emph{cusp forms} of weight $k$, and for $k = 0$ constants~\LInterp.
+
+\texttt{Closed} subsets of $X^+$ are common zero loci of sets of forms in $\bigcup_k \texttt{IsForm}(k)$ (automatically $\Gamma$-invariant). \texttt{Subvariety} means nonempty irreducible \texttt{Closed} set; \texttt{krullDimension} is the supremum of lengths of strictly increasing chains of subvarieties. A \texttt{Special} set is the $\Gamma$-orbit of $U_{\RR} \cap X^+$ for any $\QQ$-Lie subalgebra $U \subseteq \frakg_{\QQ}$ meeting $X^+$. \texttt{defect}, \texttt{Optimal}, \texttt{Atypical} (relative to any special $S \supseteq V$), and \texttt{AtypFinite} mirror the standard definitions.
+
+\textbf{Statement of \texttt{PureShimura.ZilberPink}}~\LLean: For every $n$, every Lie lattice $L$, every $J_0 \in \texttt{periodPoints L}$, and every arithmetic subgroup $\Gamma \le \Aut^+(L)$:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \texttt{WellDefined}: every single $\Gamma$-orbit $\{ \gamma \cdot J \}$ is a subvariety; every \texttt{Special} set is a subvariety; the ambient Krull dimension of $X^+$ attains its maximum at $d = \frac{1}{2}\rk(\ad J_0)$; and every subvariety $W$ has a unique least special subvariety containing it.
+  \item Every subvariety $V$ has only finitely many optimal subvarieties.
+  \item \texttt{AtypFinite}: for every special $S$ and subvariety $V \subseteq S$, finitely many atypical subvarieties $Q_1, \dots, Q_m$ of $V$ in $S$ contain every atypical subvariety of $V$ in $S$.
+\end{enumerate}
+
+\subsubsection{Conjunct 2: \texttt{MixedShimura.ZilberPink}}
+\label{subsubsec:alp-mixed-zp}
+
+The mixed Shimura setup (\texttt{ZilberPinkConjecture.lean}, lines 162--244) uses a $3$-graded Lie lattice $\frakp_{\QQ} = \frakp_0 \oplus \frakp_1 \oplus \frakp_2$ graded by eigenvalues $0,1,2$ of $\ad w$ for a rational element $w \in \frakp_{\QQ}$, together with a rational subspace $D.u \subseteq \frakp_2$ to be quotiented out. Extracted verbatim from lines 173--196 and 231--243:
+
+\inputlean{alp_mixed_datum.lean}
+\inputlean{alp_mixed_special_zp.lean}
+
+\paragraph{Mathematical meaning.}
+\LInterp{} Here $\frakp_0$ plays the role of the reductive Levi Lie algebra, $\frakp_1 = \Lie(W/U)$ the weight~$-1$ abelian-scheme fibers, and $\frakp_2 = \Lie U$ the weight~$-2$ central toric/Heisenberg radical. In \texttt{Datum}, \texttt{deg} enforces the $\{0,1,2\}$-grading; \texttt{cen} forces every $x \in \frakp_0$ Killing-orthogonal to $w$ to act trivially on $\frakp_2$; and \texttt{low} places $D.u \subseteq \frakp_2$. In \texttt{Pure D J}:
+\begin{itemize}[leftmargin=1.6em]
+  \item $J \in \frakp_{0,\RR}$ satisfies $(\ad J)^3 = -\ad J$ on $\frakp_{0,\RR}$, and $B_{\frakp}(x, (1 + 2(\ad J)^2)x) < 0$ for every nonzero $x \in \frakp_{0,\RR}$ with $B_{\frakp}(x,w) = 0$;
+  \item $4(\ad J)^2 = -1$ on $\frakp_{1,\RR}$ (giving Hodge type $\{(-1,0),(0,-1)\}$), and there exists $\chi \in (\RR^n)^\vee$ such that $\chi([v, [J, v]]) > 0$ for all nonzero $v \in \frakp_{1,\RR}$ (a polarization of $\frakp_1$ taking values in $[\frakp_1, \frakp_1] \subseteq \frakp_2$);
+  \item $\ad(J) = 0$ on $\frakp_{2,\RR}$.
+\end{itemize}
+A point $\mu \in \texttt{periodPoints D} \subset \frakp_{\CC}$ is $\mu = \Ad(\exp s \cdot \exp v)(-iJ - w/2)$ with $J$ pure, $v \in \frakp_{1,\RR}$, and $s \in \frakp_{2,\CC}$---literally the differential of the Hodge cocharacter $z \mapsto h(z,1)^{-1}$ of the mixed Hodge structure (having eigenvalues $+1,0,-1$ on $\frakp_0$, $0,-1$ on $\frakp_1$, and $-1$ on $\frakp_2$). The connected component $X^+ = \texttt{hermitianDomain D }\mu_0$ has complex dimension $d = n - \rk(\ad \mu_0 + 1)$, and \texttt{IsFrame} selects bases $B$ of the $(-1)$-eigenspace of $(\ad \mu)^T$ (dual to $T_\mu X^+$).
+
+An automorphism $a \in \texttt{IsAut D }\mu_0 \subset \GL_n(\RR)$ is a real Lie automorphism fixing $\frakp_2$ pointwise and preserving $X^+$; \texttt{Arithmetic} means $\Gamma \le \GL_n(\ZZ)$ has finite index in $\texttt{IsAut} \cap \GL_n(\ZZ)$. A form $f$ of weight $k$ and index $\chi \in \QQ^n$ (\texttt{IsForm}) is holomorphic on frames, transforms by $(\det g)^{-k}$ on frames, is $\Gamma$-invariant, transforms under $s \in \frakp_{2,\CC}$ by the character $e^{2\pi i \chi \cdot s}$, and has $\sup_{a \in \texttt{IsAut}} \|f(a^T B)\| < \infty$ at each $(\mu,B)$---that is, a bounded-norm Jacobi cusp form (or, when $\frakp_0 = \QQ w$, $\frakp_1 = 0$ and $D.u = 0$, a Laurent monomial $z^\chi$ on $\GG_m^r$). The zero-locus family \texttt{forms} consists of functions $F : X^+ \to \CC$ sharing the zero set of a finite sum $\sum_{\chi \in s} f_\chi$ of forms of one weight $k$ whose indices $\chi$ all agree on $D.u$. That agreement makes the zero set invariant under \texttt{OrbitEquivalent} (action of $\Gamma$ and complex translation by $D.u_{\CC}$), so \texttt{forms} cuts out Zariski-closed subsets on the quotient $\Gamma \backslash (X^+ / D.u_{\CC})$ of complex dimension $d - \dim_{\QQ} D.u$~\LInterp.
+
+By our own hand computation on two test cases, this encoding captures both toric varieties ($\GG_m^r$, via $\frakp_0 = \QQ w$, $\frakp_1 = 0$, $\frakp_2 = \QQ^r$, $D.u = 0$, where \texttt{forms} consists of the functions with the same zero set as some Laurent polynomial) and universal abelian families (e.g., the universal elliptic curve $\mathcal{E} \to Y(N)$, via the $7$-dimensional Jacobi--Heisenberg Lie algebra $(\mathfrak{sl}_2 \oplus \QQ w) \ltimes (\QQ^2 \oplus \QQ z)$ with $D.u = \QQ z$, giving quotient dimension $3 - 1 = 2$)~\LInterp. Section~\ref{sec:correspondence} discusses which Pink mixed Shimura data need pre-processing before they fit this encoding.
+
+\textbf{Statement of \texttt{MixedShimura.ZilberPink}}~\LLean: For every $n$, \texttt{Datum} $D$, $\mu_0 \in \texttt{periodPoints D}$, and arithmetic $\Gamma$, \texttt{OptimalSubvarieties.ZilberPinkHolds} holds on $X^+$ with functions \texttt{forms}, special sets \texttt{Special} ($\Gamma \cdot D.u_{\CC}$-saturations of $U_{\CC} \cap X^+$ for $\QQ$-Lie subalgebras $U \supseteq D.u$), equivalence \texttt{OrbitEquivalent}, and ambient dimension $d - \dim_{\QQ} D.u$: i.e., orbit points and special sets are subvarieties, closed sets are orbit-saturated, the ambient Krull dimension is $d - \dim_{\QQ} D.u$, every subvariety has a least special closure, and both \texttt{OptFinite} and \texttt{AtypFinite} hold.
+
+\subsubsection{Conjuncts 3 and 4: \texttt{PureShimuraBounds.EffectiveBound} and \texttt{MixedShimuraBounds.EffectiveBound}}
+\label{subsubsec:alp-eff-bounds}
+
+Extracted verbatim from \texttt{statements/ZilberPinkConjecture.lean} (lines 268--269 and 305--306):
+
+\inputlean{alp_pure_effective_bound.lean}
+\inputlean{alp_mixed_effective_bound.lean}
+
+\paragraph{Mathematical meaning.}
+\LLean,~\LInterp{} In the pure case, \texttt{Small L s} bounds $n \le s$ and all structure constants $|c_{ijk}| \le s$; \texttt{Index L J₀ Γ s} bounds $[\Aut^+(L) : \Gamma] \le s$; and \texttt{CutOutInWeight δ V} means $V$ is cut out by cusp forms of weights $\le \delta$. \texttt{OptimalBound C} states that every closed set $V$ (not required irreducible) is cut out in some weight $\delta$, and whenever $V$ is cut out in weight $\delta$:
+\begin{enumerate}[leftmargin=1.6em]
+  \item $O(V)$ is finite with cardinality at most $C(\delta)$;
+  \item every $W \in O(V)$ is an irreducible component (\texttt{Comp W Z}) of some closed set $Z$ cut out in weight at most $C(\delta)$.
+\end{enumerate}
+\texttt{PureShimuraBounds.EffectiveBound} asserts this with the explicit Ackermann function $C(\delta) = \ack(22, \delta + s + 1)$. \texttt{MixedShimuraBounds.EffectiveBound} asserts the exact mixed analogue with $C(\delta) = \ack(26, \delta + s + 1)$, where \texttt{Small D s} also bounds the rational heights of $w$ and a basis of $D.u$ by $s$, and \texttt{formsLe δ} bounds both the weights $k \le \delta$ and the rational numerator/denominator heights of the indices $\chi$ by $\delta$~\LLean.
+
+\subsection{\texttt{ZilberPinkHeights.Statement}: projective models, field-degree bounds, and heights}
+\label{subsec:alp-heights}
+
+Extracted verbatim from \texttt{statements/ZilberPinkHeights.lean} (lines 392--393, 310--323, and 385--388):
+
+\inputlean{alp_heights_top.lean}
+\inputlean{alp_pure_heights.lean}
+\inputlean{alp_mixed_heights.lean}
+
+\paragraph{Mathematical meaning of Conjuncts 5--7.}
+\LLean,~\LInterp{} Set $\operatorname{ack}_{20}(s) := \ack(20, s + 9)$, $\operatorname{ack}_{26}(s) := \ack(26, s + 1)$, and $\operatorname{tower}(n, \kappa, \delta, e) := T_{n^2 + 99}(\delta + e + \kappa)$ where $T_0(x) = x$ and $T_{k+1}(x) = 2^{T_k(x)}$. A polynomial $P \in \ZZ[\mathbf{x}]$ has \texttt{SizeAtMost R} if its total degree and all coefficient absolute values are $\le R$.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Conjunct 5 (\texttt{PureShimuraBounds.ModelHeights}):} For every pure datum $(L, J_0)$ with \texttt{Small L s}, every $M$ with $0 < M \le s$ and $3 \mid M$, and every $\Gamma$ of index $\le s$, there \emph{exists} a projective model $(r, \theta, \zeta)$ of level $\Gamma \cap \Gamma(M)$ (\texttt{ProjectiveModel} of size $\le R = \operatorname{ack}_{20}(s)$): specifically, $r \le R$ weight-$k$ cusp forms $\theta_i$ ($0 < k \le R$) with no common zero on $X^+$, separating $(\Gamma \cap \Gamma(M))$-orbits, locally generating the graded ring of cusp forms on $X^+$, and whose affine cone over $X^+$ is cut out as a locally closed set by integer polynomials over $\ZZ[\zeta]$ of size $\le R$ (where $\zeta \in \CC$ is a root of some nonzero integer polynomial of size $\le R$; we say below that such a number has \emph{size} $\le R$). In this model:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+    \item \texttt{ModelBound}: for every closed $V$ cut out in degree $\le \delta$ over a finitely generated subfield $K \subset \CC$ containing $\zeta$ (generated over a transcendence basis of size $m$ in degree $\le D$) and every integer $e \ge 1$, the number of optimal subvarieties of $V$ and the defining degrees (over $K$) of sets having each optimum as a component are bounded by $\operatorname{tower}(n, \kappa, \delta, e) \cdot D^{1/e}$ (an arbitrarily small power $D^{1/e}$ of the field degree $D$, with $\kappa = \operatorname{ack}_{20}(\operatorname{ack}_{20}(s))$), and each optimum's least special closure is defined by an integral Lie-subalgebra basis of entry size at most $(\operatorname{tower}(n, \kappa, \delta, 1)\cdot D)^\kappa$.
+    \item \texttt{OptimalHeights}: if $V$ is cut out over $\ZZ[\eta]$ by polynomials of size $\le b$ (with $\eta \in \QQbar$ of size $\le b$), then $|O(V)| \le c(b)$, every $W \in O(V)$ is cut out over some $\ZZ[\eta']$ of size $\le c(b)$, and for every $0$-dimensional $W \in O(V)$ and every point $x$ on its cone, every coordinate ratio $x_i / x_j$ satisfies a nonzero integer polynomial of degree and coefficient size $\le c(b)$, where $c(b) = \operatorname{ack}_{20}^{[12]}(b + s)$ is the $12$-fold iterate of $\operatorname{ack}_{20}$.
+  \end{enumerate}
+  \item \textbf{Conjunct 6 (\texttt{PureShimuraBounds.AnyModelBounds}):} The same \texttt{ModelBound} and \texttt{OptimalHeights} hold for \emph{any} given \texttt{ProjectiveModel} $(r, \theta, \zeta)$ of level $\Gamma \cap \Gamma(M)$ and size $\le s$ (after replacing $\zeta$ by a possibly new algebraic number $\xi$ of size $\le \operatorname{ack}_{20}(s)$).
+  \item \textbf{Conjunct 7 (\texttt{MixedShimuraBounds.Models.Heights}):} For every mixed datum $(D, \mu_0)$ with \texttt{Small D s} and every $0 < N \le s$, there exist a subgroup $\Lambda \le \Aut^+(D)$ of index $\le \operatorname{ack}_{26}(s)$ congruent to $1 \pmod N$ and a projective model $\theta : X^+ \to \CC^\kappa$ (\texttt{Models.Model} of size $\le \operatorname{ack}_{26}(s)$) separating $\Lambda$-orbits on the \emph{unquotiented} domain $X^+$ (note: without quotienting by $D.u_{\CC}$), realizing every \texttt{forms}-closed set as a projective zero locus, and cut out over $\ZZ[\zeta]$ of size $\le \operatorname{ack}_{26}(s)$. In this model, every $\QQ$-Lie subalgebra $U$ generated by vectors of height $\le \omega$ has its $\Lambda$-orbit cut out over $\ZZ[\eta]$ in size $\le \operatorname{ack}_{26}(\omega + s)$ (\texttt{Eqns}), and for every arithmetic $\Gamma \supseteq \Lambda$ and every \texttt{forms}-closed $V$ cut out over $\ZZ[\eta]$ in size $\le b$, the optima of $V$ have count and defining-equation size at most $\operatorname{ack}_{26}(b + s)$ (\texttt{HeightsAtMost}).
+\end{itemize}

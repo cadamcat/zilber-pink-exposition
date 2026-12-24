@@ -1,0 +1,33 @@
+\section{What the Zilber--Pink conjecture asks, and what happened in December 2026}
+\label{sec:intro}
+
+In algebraic geometry, two subvarieties of an ambient space $X$ placed in general position meet in codimension equal to the sum of their codimensions. If $V \subseteq X$ is a curve and $T \subseteq X$ has codimension two, they generically do not meet at all. The Zilber--Pink conjecture asserts that even when $T$ is allowed to vary over an \emph{infinite} distinguished family $\calS(X)$ of arithmetically meaningful ``special'' subvarieties, the intersections that are larger than expected are still controlled by finitely many exceptions~\cite{Zilber2002,Pink2005,Zannier2012,Pila2022}~\LClassical.
+
+Two concrete examples capture the phenomenon without technical machinery.
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Multiplicative relations on a curve.} Take $X = (\CC^\times)^3 = \GG_m^3$, where the special subvarieties are \emph{torsion cosets}: translates of connected algebraic subtori by points whose coordinates are roots of unity. A generic algebraic curve $C \subset \GG_m^3$ lies in no proper torsion coset. A single multiplicative relation $x_1^{a_1} x_2^{a_2} x_3^{a_3} = \zeta$ ($\zeta$ a root of unity, $(a_1,a_2,a_3) \in \ZZ^3 \setminus \{0\}$) cuts out a special surface, which typically meets $C$ in finitely many points. Requiring \emph{two} independent multiplicative relations simultaneously cuts out a $1$-dimensional torsion coset (codimension two in $\GG_m^3$), which is unlikely to meet $C$ at all. Varying over all $1$-dimensional torsion cosets at once, the conjecture predicts that only finitely many points of $C$ satisfy two independent multiplicative relations simultaneously---a theorem of Bombieri, Masser, and Zannier~\cite{BMZ1999} and Maurin~\cite{Maurin2008} over $\QQbar$~\LClassical.
+  \item \textbf{Simultaneous isogenies of elliptic curves.} Take $X = Y(1)^3 \cong \AAA^3_{\CC}$, parametrizing triples $(E_1, E_2, E_3)$ of complex elliptic curves via their $j$-invariants. Special subvarieties are cut out by fixing coordinates at CM $j$-invariants and imposing modular equations $\Phi_N(j_a, j_b) = 0$ (isogenies between factors). A triple of mutually isogenous non-CM elliptic curves lies on a special curve of dimension~$1$ (codimension~$2$) without being a CM point~\ezpcite{§1, pp.~1--2}{16-65}~\LClassical. On a curve $C \subset Y(1)^3$ not contained in any proper special subvariety, the conjecture predicts only finitely many such triples.
+\end{enumerate}
+
+The full Zilber--Pink conjecture formulates this principle in arbitrary dimension for two classes of ambient complex algebraic varieties: \emph{semiabelian varieties} (extensions of abelian varieties by algebraic tori $\GG_m^r$) and \emph{mixed Shimura varieties} (such as moduli spaces of abelian varieties, products of modular curves, and universal abelian families)~\cite{Pink2005,MathDB316098}~\LClassical. It unifies the Manin--Mumford conjecture, the André--Oort conjecture, and Mordell--Lang.
+
+\paragraph{The December 2026 proof claims.}
+In December 2026, two separate groups claimed effective proofs of the Zilber--Pink conjecture for mixed Shimura varieties:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Alpöge, an anonymous collaborator, and Claude} announced on 7~December 2026 Lean~4 statements for 41 theorems in arithmetic geometry and number theory, including two statement files for Zilber--Pink (\texttt{ZilberPinkConjecture.lean} and \texttt{ZilberPinkHeights.lean}), and released the Lean~4 proofs on 12~December 2026~\cite{Alpoge2026}. There is no accompanying prose manuscript. Andrew Sutherland reports building the released Lean proofs in a sandbox and checking them with several proof checkers. He also published a readable edition, which renames the identifiers and edits a small number of proofs without changing any statement~\cite{Sutherland2026}~\LChecker.
+  \item \textbf{OpenAI} released on 11~December 2026 a 156-page manuscript \emph{Effective Zilber--Pink for mixed Shimura varieties}~\cite{OpenAI2026Mixed}. It extends the tensor and period estimates of three companion preprints of the same date~\cite{OpenAI2026Tensor,OpenAI2026Adelic,OpenAI2026Monodromy}, as stated in~\ezpcite{§1.3, pp.~3--5}{131-219}~\LPaper. A Lean~4 formalization is in the public repository \texttt{openai/math}; we read commit \texttt{25d68c07}, dated 19~December 2026~\LLean. The manuscript follows OpenAI's earlier 44-page preprint \emph{The abelian Zilber--Pink conjecture} (24~September 2026)~\cite{OpenAI2026Abelian}, which treats abelian varieties over $\QQbar$ by a different method and has no Lean formalization in that repository~\LPaper,~\LLean.
+\end{itemize}
+OpenAI's manuscript states that its work was conducted independently of any knowledge of the proofs referred to in Alpöge's announcement~\ezpcite{§1.2, p.~3}{125-130}~\LPaper.
+
+MathDB~\cite{MathDB316098} marks entry~\#316098 as open with a solution reported and adds the caveat: ``The recent claims may concern definitions not yet shown equivalent to the standard ones.'' That caveat is the central question of this exposition.
+
+\paragraph{Scope, epistemic labels, and authorship.}
+Our contribution is this exposition only. We did not author either proof, and we did \emph{not} compile, run, or kernel-check either Lean development. Every factual claim in this article is marked with one of five labels:
+\begin{description}[leftmargin=1.8em,style=nextline,itemsep=0.15em]
+  \item[\LClassical] Established theorem or definition in the published mathematical literature.
+  \item[\LPaper] Claim made in OpenAI's September or December 2026 manuscripts, not independently refereed here.
+  \item[\LLean] Statement, type, or structural fact read directly from the Lean source files, or extracted from them by script. We did not run Lean.
+  \item[\LChecker] Build, axiom, or kernel-check outcome reported on Andrew Sutherland's verification page~\cite{Sutherland2026}.
+  \item[\LInterp] Our mathematical comparison of formal definitions, identification of gaps, and assessment of what is known about closing them. Sketches with this label are ours and have not been refereed.
+\end{description}
+All Lean quotations in Sections~\ref{sec:openai-statements} and~\ref{sec:alpoge-statements} are extracted verbatim from the source files by script rather than retyped. In the readable edition of the Alpöge--anonymous--Claude proofs, machine-generated identifier names are labels rather than authoritative mathematical descriptions~\cite{Sutherland2026}; accordingly, every declaration we discuss in Section~\ref{sec:alpoge-arch} is described strictly from its Lean type and role in the import graph.

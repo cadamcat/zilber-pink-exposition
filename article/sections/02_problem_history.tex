@@ -1,0 +1,70 @@
+\section{The problem, its formal target, and the classical landscape}
+\label{sec:history}
+
+\subsection{MathDB's statement of the Zilber--Pink conjecture}
+\label{subsec:mathdb-stmt}
+
+We restate MathDB entry~\#316098~\cite{MathDB316098}~\LClassical. MathDB names the two ambient classes and gives examples; the definitions marked \emph{Expansion} are standard, but we added them and they are not in its text. Let $X$ be a complex algebraic variety belonging to one of two ambient classes, equipped with its distinguished collection $\calS(X)$ of \emph{special subvarieties}:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Semiabelian varieties.} $X = G$ is a complex semiabelian variety, such as an algebraic torus $\GG_m^n$ or an abelian variety. Its special subvarieties are the \emph{torsion cosets} $t + H$, where $H \subseteq G$ is a connected algebraic subgroup and $t \in G(\CC)$ is a torsion point. \emph{Expansion:} $G$ is a connected commutative algebraic group in an exact sequence
+  \[
+    1 \longrightarrow \GG_m^r \longrightarrow G \longrightarrow A \longrightarrow 0
+  \]
+  with $A$ a complex abelian variety.
+  \item \textbf{Mixed Shimura varieties.} $X$ is a complex mixed Shimura variety, such as $\calA_g$, $Y(1)^n$, or the universal abelian variety over $\calA_g$. Its special subvarieties are the irreducible components of images of mixed Shimura subvarieties under Hecke correspondences, as defined by Pink~\cite[p.~1]{Pink2005Preprint}. \emph{Expansion:} $X = M_K(P,\mathcal{X})$ for a mixed Shimura datum $(P,\mathcal{X})$ in the sense of Pink~\cite[Definition~2.1]{Pink1990} and a compact open subgroup $K \le P(\Af)$.
+\end{enumerate}
+
+Let $V \subseteq X$ be an irreducible closed subvariety. An irreducible closed subvariety $W \subseteq V$ is \emph{atypical for $V$ in $X$} if there exists $T \in \calS(X)$ such that $W$ is an irreducible component of $V \cap T$ and
+\begin{equation}\label{eq:atypical}
+  \dim W > \dim V + \dim T - \dim X.
+\end{equation}
+
+\begin{conjecture}[Zilber--Pink, MathDB~\#316098~\cite{MathDB316098}]\label{conj:mathdb}
+\LClassical{} For every $X$ in either ambient class above and every irreducible closed subvariety $V \subseteq X$, the set of inclusion-maximal atypical subvarieties of $V$ in $X$ is finite.
+\end{conjecture}
+
+MathDB~\cite{MathDB316098} also states a non-density form due to Pink, citing~\cite{Pink2005} without a number; for mixed Shimura varieties it is Conjecture~1.3 of his preprint~\cite{Pink2005Preprint}. It says: if $V \subseteq X$ is contained in no proper special subvariety of $X$, then the union of $V \cap T$ over all $T \in \calS(X)$ with $\dim T < \dim X - \dim V$ is not Zariski dense in $V$. Crucially for evaluating any claimed solution, MathDB explicitly specifies:
+\begin{quote}
+\emph{``A solution must prove the conjecture for all semiabelian varieties and all mixed Shimura varieties.''}~\cite{MathDB316098}
+\end{quote}
+
+\begin{remark}[Proper special subvarieties on disconnected ambients]\label{rem:disconnected}
+\LInterp{} On a disconnected mixed Shimura variety $M_K(P,\mathcal{X})$, each connected component is itself a proper special subvariety, so a literal reading of ``proper special subvariety'' in the non-density clause would become vacuous unless $V$ is tested against special subvarieties properly contained in its ambient connected component (Pink's convention: his Conjecture~1.3 assumes that $V$ is Hodge generic, meaning that its special closure is a component of the ambient variety~\cite[p.~1]{Pink2005Preprint}). Conjecture~\ref{conj:mathdb} itself (finiteness of maximal atypical subvarieties) is unaffected, because every irreducible $V$ lies in a single connected component and $\dim X$ is the dimension of that component.
+\end{remark}
+
+\subsection{Optimal subvarieties, maximal atypicality, and non-density}
+\label{subsec:optimal-equivalence}
+
+Both December 2026 claims work primarily with the notion of \emph{optimal subvarieties} introduced by Habegger and Pila~\cite[Definition~2.5]{HabeggerPila2016}~\LClassical. Suppose $(X, \calS(X))$ satisfies the \emph{special closure property}: every $T \in \calS(X)$ is closed and irreducible, and every irreducible subset $Z \subseteq X$ lies in a unique smallest special subvariety $\langle Z \rangle_{\mathrm{sp}} \in \calS(X)$ (also written $S_Z$). Define the \emph{amplitude} (special dimension) and \emph{defect} of an irreducible locally closed $Z \subseteq X$ by
+\[
+  a(Z) = \dim \langle Z \rangle_{\mathrm{sp}}, \qquad \delta(Z) = a(Z) - \dim Z \ge 0.
+\]
+For a locally closed subset $Y \subseteq X$, an irreducible relatively closed subset $Z \subseteq Y$ is \emph{optimal in $Y$} if $\delta(Z) < \delta(W)$ for every irreducible relatively closed $W$ with $Z \subsetneq W \subseteq Y$. Write $O(Y)$ for the set of all optimal subvarieties of $Y$. Notice that $O(Y)$ includes the irreducible components of $Y$ and can contain chains of nested optima (for example, an optimal point lying inside an optimal curve).
+
+The following classical link connects finiteness of $O(V)$ directly to Conjecture~\ref{conj:mathdb} and Pink's non-density form~\cite[Lemma~2.7]{HabeggerPila2016},~\ezpcite{§4.2, pp.~14--15}{684-708},~\azpcite{Lemma~9.2, p.~40}{2231-2243}~\LClassical.
+
+\begin{lemma}[Maximal atypical implies optimal]\label{lem:max-atyp-opt}
+\LClassical{} Let $V \subseteq X$ be irreducible and closed, and let $A \in \calS(X)$ be any special subvariety containing $V$ (either $A = \langle V \rangle_{\mathrm{sp}}$ or the ambient connected component of $X$). Every inclusion-maximal atypical subvariety $W$ of $V$ in $A$ belongs to $O(V)$. Consequently, finiteness of $O(V)$ implies finiteness of the maximal atypical subvarieties of $V$ in $A$, which in turn implies Pink's non-density form for $V$.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be maximal atypical for $V$ in $A$, witnessed by a component of $V \cap T$ with $T \subseteq A$ special and $\dim W > \dim V + \dim T - \dim A$. Since $\langle W \rangle_{\mathrm{sp}} \subseteq T$, we have $\delta(W) \le \dim T - \dim W < \dim A - \dim V$. Suppose $W \subsetneq W' \subseteq V$ is irreducible and closed with $\delta(W') \le \delta(W)$. Let $T' = \langle W' \rangle_{\mathrm{sp}} \subseteq A$, and choose an irreducible component $W''$ of $V \cap T'$ containing $W'$. Then
+\[
+  \dim W'' \ge \dim W' = \dim T' - \delta(W') \ge \dim T' - \delta(W) > \dim V + \dim T' - \dim A,
+\]
+so $W''$ is atypical and strictly contains $W$, contradicting maximality. Thus $\delta(W) < \delta(W')$, so $W \in O(V)$. For non-density, any point $x \in V \cap T$ with $\dim T < \dim A - \dim V$ lies in an atypical component of $V \cap T$, hence in a maximal atypical subvariety of $V$ in $A$; when $V$ is not contained in any proper special subvariety of $A$, every maximal atypical subvariety is proper in $V$, so their finite union is not Zariski dense in $V$.
+\end{proof}
+
+\subsection{Known classical results and the Galois-orbit bottleneck}
+\label{subsec:classical-history}
+
+Zilber~\cite{Zilber2002}, motivated by the model theory of complex exponentiation and Schanuel's conjecture, formulated the conjecture for semiabelian varieties, including tori; Bombieri, Masser, and Zannier~\cite{BMZ1999,BMZ2007} independently studied unlikely intersections of curves and subvarieties in $\GG_m^n$; Pink~\cite{Pink2005,Pink2005Preprint} unified semiabelian varieties and mixed Shimura varieties and showed that his conjecture implies Manin--Mumford, André--Oort, and Mordell--Lang~\LClassical. Before December 2026, the principal unconditional milestones were:
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Special points ($a(x)=0$).} Raynaud~\cite{Raynaud1983,Raynaud1983b} proved the Manin--Mumford conjecture for abelian varieties (for semiabelian varieties see Hindry~\cite{Hindry1988}, McQuillan~\cite{McQuillan1995}, and Hrushovski~\cite{Hrushovski2001}). Pila and Zannier~\cite{PilaZannier2008} introduced the o-minimal point-counting proof of Manin--Mumford via the Pila--Wilkie theorem~\cite{PilaWilkie2006}; Pila~\cite{Pila2011} proved André--Oort for products of modular curves $Y(1)^n$; and Pila, Shankar, and Tsimerman~\cite{PST2024} (with an appendix by Esnault and Groechenig) proved André--Oort for all pure Shimura varieties, which combines with Gao's reduction~\cite{Gao2016} to yield the mixed André--Oort conjecture~\LClassical.
+  \item \textbf{Curves in tori, abelian, and semiabelian varieties.} Bombieri, Masser, and Zannier~\cite{BMZ1999,BMZ2007} established finiteness for curves in $\GG_m^n$ avoiding translates of proper subtori and proved that the anomalous locus in $\GG_m^n$ is Zariski closed. Maurin~\cite{Maurin2008} proved Zilber--Pink for curves in $\GG_m^n$ over $\QQbar$. Habegger~\cite{Habegger2009} treated intersections with complementary-dimension subgroups in abelian varieties under a quotient-dimension hypothesis, and Habegger and Pila~\cite{HabeggerPila2016} proved Zilber--Pink for all curves in abelian varieties over $\QQbar$. Barroero, Kühne, and Schmidt~\cite{BKS2023} extended the curve theorem to general semiabelian varieties over $\QQbar$~\LClassical.
+  \item \textbf{Curves and higher-dimensional subvarieties in Shimura varieties.} Habegger and Pila~\cite{HabeggerPila2012,HabeggerPila2016} proved Zilber--Pink for asymmetric curves in $Y(1)^n$ and reduced the general modular case to large Galois orbits. Daw and Orr~\cite{DawOrr2025} established Zilber--Pink for curves in $Y(1)^n$ over $\QQbar$ with multiplicative degeneration at infinity, and Daw, Orr, and Papas~\cite{DawOrrPapas2026} treated a further boundary case in $Y(1)^3$. Two November 2026 preprints, by Papas~\cite{Papas2026} and by Jaswal~\cite{Jaswal2026}, are reported to give the result for curves in $Y(1)^3$ without a boundary hypothesis~\ezpcite{§1.1, p.~2}{72-91}~\LPaper. Klingler and Tayou~\cite{KlinglerTayou2025} and Aslanyan, Eterović, and Fowler~\cite{AEF2025} established non-density results for geometrically generic varieties not defined over $\QQbar$. Binyamini and Daw~\cite{BinyaminiDaw2025} compute constructible families of \emph{weakly} optimal subvarieties (defined with weakly special closures) in pure Shimura varieties, and Baldi and Urbanik~\cite{BaldiUrbanik2026} compute finitely many families of maximal \emph{monodromically atypical} subvarieties for variations of mixed Hodge structure~\LClassical.
+  \item \textbf{Functional transcendence and reductions.} The hyperbolic Ax--Schanuel theorem for pure Shimura varieties was proved by Mok, Pila, and Tsimerman~\cite{MokPilaTsimerman2019}, extended to mixed Shimura varieties of Kuga type by Gao~\cite{Gao2020}, and to variations of mixed Hodge structure by Chiu~\cite{Chiu2024} and by Gao and Klingler~\cite{GaoKlingler2023}, complementing Ax's theorem for algebraic groups~\cite{Ax1972}. Using hyperbolic Ax--Schanuel, Daw and Ren~\cite{DawRen2018} reduced the Zilber--Pink conjecture for pure Shimura varieties to a point-counting problem on optimal points, and treated that problem in a number of cases by the Pila--Wilkie theorem under several arithmetic conjectures, among them lower bounds for Galois orbits. Barroero and Dill reduced the conjecture for complex abelian varieties to abelian varieties over $\QQbar$~\cite{BarroeroDill2022}, and developed a general framework for optimal subvarieties and change of ground field~\cite{BarroeroDill2024}~\LClassical.
+\end{itemize}
+
+This is our reading of why the full conjecture remained open in late 2026~\LInterp. On the Shimura side, the Pila--Zannier method already had functional transcendence (Ax--Schanuel) and o-minimal point counting (Pila--Wilkie). Its main missing arithmetic input was \emph{lower bounds for Galois orbits} of optimal points, together with the further arithmetic hypotheses mentioned above. For \emph{special} points, as in the André--Oort conjecture, such bounds had been known conditionally on the Generalized Riemann Hypothesis through effective Chebotarev; we know of no source that derives them from that hypothesis alone for optimal points of positive defect. On the abelian side, higher-dimensional subvarieties without quotient-dimension or height restrictions remained open. Sections~\ref{sec:openai-proofs} and~\ref{sec:alpoge-arch} describe the different routes of the two December 2026 developments.
