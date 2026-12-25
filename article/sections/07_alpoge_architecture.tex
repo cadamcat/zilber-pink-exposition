@@ -1,25 +1,19 @@
 \section{Architecture of the Alpöge--anonymous--Claude development and Lean map}
 \label{sec:alpoge-arch}
 
-\subsection{Scale, structure, and naming caveats}
-\label{subsec:alp-scale}
+The release has no prose account of its proof. This section is our reading of the source: file contents, Lean types, and imports. We describe every declaration from its Lean type and its role in the import graph, never from the spelling of its identifier; Section~\ref{subsec:alp-scale} explains why.
 
-In the readable edition~\cite{Alpoge2026} (commit \texttt{d4095ece}), \texttt{projects/15-zilber-pink/src/} contains 12,611 Lean files totaling 1,886,881 lines~\LLean. Tracing the transitive import closure directly from the source files yields exact agreement with Andrew Sutherland's verification report~\cite{Sutherland2026}~\LLean,~\LChecker:
-\begin{itemize}[leftmargin=1.6em]
-  \item \texttt{Statements.ZilberPinkConjectureProvedC} imports \textbf{12,518} project modules (\textbf{1,877,202} lines of Lean);
-  \item \texttt{Statements.ZilberPinkHeightsProvedC} imports \textbf{12,525} project modules (\textbf{1,876,058} lines of Lean);
-  \item Their union is \textbf{12,590} modules (\textbf{1,884,333} lines), of which \textbf{12,453} modules (\textbf{1,868,927} lines, over 99\%) are shared by both targets; only 65 modules are exclusive to \texttt{ZilberPinkConjectureProvedC} and 72 to \texttt{ZilberPinkHeightsProvedC}.
-  \item The remaining 21 files are unimported by either Zilber--Pink proof file; they include \texttt{src/Main.lean}, which states and proves the classical $abc$ conjecture (\texttt{coprimeLeRadical}) from the shared framework~\LLean.
-\end{itemize}
+\subsection{The strategy, as we read it}
+\label{subsec:alp-strategy}
 
-The original 12~December 2026 release used coded identifiers (\texttt{w701488}, \texttt{P.M00010}). In the readable edition, names for 2,193 declarations, namespaces, and fields were chosen individually: 504 are the names used in the published statements, and the others were chosen by reading the declaration and its use. All remaining identifiers carry machine-made dictionary words, which can name unrelated objects in different namespaces. A small number of proofs were also edited, without changing any statement~\cite{Alpoge2026}. In what follows, every declaration is therefore described strictly from its Lean type signature and import-graph role, never from its identifier spelling.
+The development does not use OpenAI's period-comparison strategy. In our reading it follows the \textbf{Pila--Zannier / Habegger--Pila / Daw--Ren} program of Section~\ref{subsec:classical-history}, and it takes the arithmetic input for its large Galois orbits, an effective Chebotarev bound, from a declaration about the zeros of all Dedekind zeta functions (Layer~1 below).
+
+The propositions that the source defines for the pure case match the outline of that method. One of them says that an algebraic point $y$ of height at most $\eta$ over a number field $k$ has a special closure of complexity at most a fixed power of $[k:\QQ] + \eta + 2$. Read backwards, this is a large-orbit statement: a point of moderate height with a complicated special closure has large degree, hence many Galois conjugates. A second proposition is the point count. If more than $C T^\varepsilon$ points of a closed set $V$ carry compatible integer matrices of height at most $T$, then $V$ contains a nonconstant analytic disc along which the matrix family has transcendence degree~$1$. A third, of Ax--Schanuel type, places such a disc in a weakly special set and bounds the dimension of that set. In our reading, the three together leave no room for isolated optimal points of arbitrarily large complexity, and the declaration about zeta functions enters through the first. We read this off the types of the propositions, which are listed under Layer~2 below. We did not trace how the proof terms combine them.
 
 \subsection{The proof, read in five layers}
 \label{subsec:alp-layers}
 
-Figure~\ref{fig:alp-arch} arranges the top-level theorems behind \texttt{Statements/ZilberPink\-Conjecture\-ProvedC.lean} and \texttt{Statements/ZilberPink\-Heights\-ProvedC.lean} in five layers. This is our reading of the logical flow between those theorems~\LInterp, not a property of the import graph. Of the 12,590 imported modules, 4,638 (635,339 lines, 34\% of the total) lie in directories the figure does not name, such as \texttt{P/AbcPolynomialMethod}, \texttt{P/ResidueGeometry}, \texttt{P/NumberFieldHouses}, and \texttt{P/FaltingsHeightBounds}. Imports also run against the arrows: for example, 235 imports go from Layer~2 to Layer~4 directories, and the file proving \texttt{PureShimuraProof.t3Impl} already imports 373 Layer~4 modules, directly or indirectly~\LLean.
-
-On this reading the development does not use OpenAI's period-comparison strategy. It follows the \textbf{Pila--Zannier / Habegger--Pila / Daw--Ren} program and takes the arithmetic input for its large Galois orbits, an effective Chebotarev bound, from a declaration about the zeros of all Dedekind zeta functions (Layer~1)~\LInterp. Sutherland reports that the import closure containing this declaration passed the kernel checks~\LChecker.
+Figure~\ref{fig:alp-arch} arranges the top-level theorems behind \texttt{Statements/ZilberPink\-Conjecture\-ProvedC.lean} and \texttt{Statements/ZilberPink\-Heights\-ProvedC.lean} in five layers. This is our reading of the logical flow between those theorems. It is not a property of the import graph, which Section~\ref{subsec:alp-scale} describes.
 
 \begin{figure}[t]
 \centering
@@ -40,12 +34,14 @@ On this reading the development does not use OpenAI's period-comparison strategy
   \draw[arr] (L4) -- (L5);
   \draw[arr] (L2.east) -- ++(0.35cm,0) |- (L4.east);
 \end{tikzpicture}
-\caption{Our reading of the logical flow of the top-level theorems in \texttt{projects/15-zilber-pink}~\LInterp. The arrows are not the import graph: 34\% of the imported modules lie in directories not named here, and some imports run the other way.}
+\caption{Our reading of the logical flow of the top-level theorems in \texttt{projects/15-zilber-pink}. The arrows are not the import graph (Section~\ref{subsec:alp-scale}).}
 \label{fig:alp-arch}
 \end{figure}
 
 \paragraph{Layer 1: zeros of Dedekind zeta functions and polynomial effective Chebotarev.}
-Every one of the seven published conjuncts in \texttt{15-zilber-pink} passes through a single hypothesis record, \texttt{DedekindZetaIsArithFrobAtTheory.KeepCondition} (\texttt{P/PureShimuraVarieties/ChebotarevInputs/KeepCondition.lean}, lines 7--16)~\LLean. Reading its exact Lean type shows two fields:
+An effective Chebotarev bound supplies, for a given Galois extension and a given element of its Galois group, a small prime whose Frobenius is that element. From bounds of this kind, lower bounds for the Galois orbits of special points had been derived before, conditionally on the Generalized Riemann Hypothesis (Section~\ref{subsec:classical-history}). Layer~1 provides such a bound to all later layers.
+
+Every one of the seven published conjuncts in \texttt{15-zilber-pink} passes through a single hypothesis record, \texttt{DedekindZetaIsArithFrobAtTheory.KeepCondition} (\texttt{P/PureShimuraVarieties/ChebotarevInputs/KeepCondition.lean}, lines 7--16). Its Lean type has two fields:
 \begin{enumerate}[leftmargin=1.6em]
   \item \emph{Uniform zero-free half-plane for all Dedekind zeta functions:} $\exists \delta > 0$ such that for every number field $K$, $(s - 1)\zeta_K(s)$ admits a nonvanishing holomorphic continuation to $\{s \in \CC : \operatorname{Re}(s) > 1 - \delta\}$;
   \item \emph{Polynomial effective Chebotarev:} for every Galois extension $L/K$ of number fields, every $\sigma \in \mathrm{Gal}(L/K)$, and every $r > 0$, there exist a prime $p \nmid r$ and a maximal ideal $\mathfrak{Q} \subset \calO_L$ over a prime of $\calO_K$ of absolute norm $p$ with arithmetic Frobenius $\sigma$ satisfying
@@ -53,10 +49,10 @@ Every one of the seven published conjuncts in \texttt{15-zilber-pink} passes thr
     p \le \bigl([L:\QQ] + \log |\operatorname{disc} L| + \log r + 2\bigr)^{24}.
   \]
 \end{enumerate}
-(Layers~2 and~3 use a variant of this record in which the exponent $24$ is replaced by some unspecified constant.) The theorem \texttt{ContinuousOnLogInductionOnPrimesTheory.both} (\texttt{OneHalfPosBoth.lean}) discharges \texttt{KeepCondition} with $\delta = 1/2$ by invoking \texttt{DeductionImpl.mvPolynomialMatrix.deductionOrderReductionHypotheses} (\texttt{DeductionOrderReductionHypotheses.lean}), which in turn calls \texttt{ZeroFreeHalfPlane.all\_regularizedZeta\_zeroFree\_rightOfHalf} (\texttt{P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}), whose type (\texttt{HasZeroFreeRegularizedZetaContinuation.lean}) says that for every number field $K$ the function $(s-1)\zeta_K(s)$ has a nonvanishing holomorphic continuation to $\operatorname{Re}(s) > 1/2$~\LLean. Through the functional equation this is equivalent to the Generalized Riemann Hypothesis for all Dedekind zeta functions~\LInterp. So the release contains a declaration of this type; Sutherland reports that the import closure containing it was accepted by the kernel checks~\LChecker, and we have not examined its proof. The import closure of the file that proves it has 3,377 modules (483,650 lines), among them 1,465 of the 1,581 modules of \texttt{P/Framework}, 742 of \texttt{P/GaloisPrimeEstimates}, 228 of \texttt{P/GaloisReductionEstimates}, 35 of \texttt{Q/WittVectorsAndTensors}, 28 of \texttt{P/GaloisGaussianGeometry}, and one of \texttt{P/ClassFieldTheory}~\LLean.
+(Layers~2 and~3 use a variant of this record in which the exponent $24$ is replaced by some unspecified constant.) The theorem \texttt{ContinuousOnLogInductionOnPrimesTheory.both} (\texttt{OneHalfPosBoth.lean}) discharges \texttt{KeepCondition} with $\delta = 1/2$ by invoking \texttt{DeductionImpl.mvPolynomialMatrix.deductionOrderReductionHypotheses} (\texttt{DeductionOrderReductionHypotheses.lean}), which in turn calls \texttt{ZeroFreeHalfPlane.all\_regularizedZeta\_zeroFree\_rightOfHalf} (\texttt{P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}), whose type (\texttt{HasZeroFreeRegularizedZetaContinuation.lean}) says that for every number field $K$ the function $(s-1)\zeta_K(s)$ has a nonvanishing holomorphic continuation to $\operatorname{Re}(s) > 1/2$. In our reading this is equivalent, through the functional equation, to the Generalized Riemann Hypothesis for all Dedekind zeta functions. We say only that the release contains a declaration of this type. Sutherland reports that the import closure containing it was accepted by the kernel checks~\cite{Sutherland2026}; we have not examined its proof. The import closure of the file that proves it has 3,377 modules (483,650 lines), among them 1,465 of the 1,581 modules of \texttt{P/Framework}, 742 of \texttt{P/GaloisPrimeEstimates}, 228 of \texttt{P/GaloisReductionEstimates}, 35 of \texttt{Q/WittVectorsAndTensors}, 28 of \texttt{P/GaloisGaussianGeometry}, and one of \texttt{P/ClassFieldTheory}.
 
 \paragraph{Layer 2: The pure Shimura Pila--Zannier pipeline.}
-The file \texttt{P/PureShimura\-Varieties/LieLattices/UY.lean} (lines 26--102) defines the propositions listed below. Its theorem \texttt{PureShimura.top} derives \texttt{PureShimura.ZilberPink} from a few of them: the existence of a model system, the three conditions in the last bullet, and some algebraicity and specialization hypotheses. The Siegel-set, Ax--Schanuel, monodromy, point-counting, and symplectic conditions and \texttt{SubringBaseCondition} are only defined in this file and are not hypotheses of \texttt{top}. The derivation used at the top level is \texttt{PureShimura\-Proof.t3Impl} (\texttt{P/SiegelModular\-Varieties/PureShimura\-Assembly/TopLie.lean}). It is conditional, with type \texttt{KeepCondition $\to$ PureShimura.ZilberPink}, and its proof term does not visibly pass through \texttt{top}. The unconditional theorem is \texttt{Unconditional.PureShimura.zilberPink}~\LLean. In mathematical terms the propositions are~\LInterp:
+The file \texttt{P/PureShimura\-Varieties/LieLattices/UY.lean} (lines 26--102) defines the propositions listed below. Its theorem \texttt{PureShimura.top} derives \texttt{PureShimura.ZilberPink} from a few of them: the existence of a model system, the three conditions in the last bullet, and some algebraicity and specialization hypotheses. The Siegel-set, Ax--Schanuel, monodromy, point-counting, and symplectic conditions and \texttt{SubringBaseCondition} are only defined in this file and are not hypotheses of \texttt{top}. The derivation used at the top level is \texttt{PureShimura\-Proof.t3Impl} (\texttt{P/SiegelModular\-Varieties/PureShimura\-Assembly/TopLie.lean}). It is conditional, with type \texttt{KeepCondition $\to$ PureShimura.ZilberPink}, and its proof term does not visibly pass through \texttt{top}. The unconditional theorem is \texttt{Unconditional.PureShimura.zilberPink}. In our translation the propositions are:
 \begin{itemize}[leftmargin=1.6em]
   \item \emph{Internal projective / canonical models} (\texttt{SubringBaseCondition}, \texttt{EvenAevalIdentityValuationData} in \texttt{YExt.lean}): constructs level-$M$ ($3 \mid M$) projective models $\theta$ by automorphic forms and a coherent system of adelic Galois actions on them for every pure datum $D$. So the development has no hypothesis comparable to OpenAI's uninstantiated \texttt{System}.
   \item \emph{Siegel fundamental domains} (\texttt{SubmoduleIs\-Homogeneous\-Condition}): covers $X^+$ modulo $\Gamma(3)$ by finitely many Siegel-type sets, paired with polynomial-height rational projections onto Lie subalgebras (\texttt{LieDerivation\-Condition}).
@@ -68,12 +64,36 @@ The file \texttt{P/PureShimura\-Varieties/LieLattices/UY.lean} (lines 26--102) d
 \end{itemize}
 
 \paragraph{Layers 3--5: Mixed Shimura reduction, effective bounds, and statement assembly.}
-In Layer~3, \texttt{PureShimuraProof.evalMemMul} (\texttt{EvalMemMul.lean}) extracts a canonical-model system satisfying the large-orbit bound \texttt{ContainsSpecialLinearCondition} from \texttt{KeepCondition} and feeds it into \texttt{MixedShimura.RelationTransGenCondition.rootElim} (\texttt{P/MixedShimuraVarieties/MixedCaseAssembly/IndexMatrixCondition.lean}) and \texttt{embDom} (\texttt{JacobiForms/Cases.lean}), which combine mixed-Siegel reductions, Jacobi-form models, and elliptic transcendence modules (\texttt{P/EllipticTranscendence}) to prove \texttt{MixedShimura.ZilberPink}~\LLean. In Layer~4, \texttt{TopTheory.rootAckCondition} (\texttt{P/PureShimura\-Varieties/Chebotarev\-Inputs/CardEq\-Genus.lean}), \texttt{MixedShimuraBounds.J.rootInProof\_2} (\texttt{CanonicalModels/MidElim.lean}), \texttt{TopTheory.rootInProof\_5} and \texttt{rootInProof\_6} (\texttt{ModelsAnd\-Optimal\-Heights/TopTheory\-Lemmas.lean}, \texttt{Foundations\-Lemmas.lean}), and \texttt{MixedShimuraBounds.J.rootInProof} (\texttt{CutOutByForms/AckMonoLeftOpt.lean}) establish the explicit Ackermann weight bounds, iterated-tower $D^{1/e}$ model bounds, and projective-model height bounds, all taking \texttt{KeepCondition} as their single arithmetic input~\LLean. Finally, Layer~5 (\texttt{P/ZilberPink/Assembly/\{ZilberPink,EffectiveBounds,Heights\}.lean}) instantiates \texttt{KeepCondition} with \texttt{ContinuousOnLogInductionOnPrimesTheory.both}, and the two thin bridge files \texttt{Statements/ZilberPink\-Conjecture\-Definitions.lean} (\texttt{AtypFinite\-AtypicalTheory.iff}) and \texttt{Statements/ZilberPink\-Heights\-Definitions.lean} (\texttt{BodyAnyModel\-BoundsTheory.of}) identify the internal definitions with the published statements to discharge \texttt{ZilberPink\-ConjectureProofC.theoremProved} and \texttt{ZilberPink\-HeightsProofC.theoremProved}~\LLean.
+Layer~3 transfers the pure case to the mixed case. \texttt{PureShimuraProof.evalMemMul} (\texttt{EvalMemMul.lean}) extracts a canonical-model system satisfying the large-orbit bound \texttt{ContainsSpecialLinearCondition} from \texttt{KeepCondition} and feeds it into \texttt{MixedShimura.RelationTransGenCondition.rootElim} (\texttt{P/MixedShimuraVarieties/MixedCaseAssembly/IndexMatrixCondition.lean}) and \texttt{embDom} (\texttt{JacobiForms/Cases.lean}), which combine mixed-Siegel reductions, Jacobi-form models, and elliptic transcendence modules (\texttt{P/EllipticTranscendence}) to prove \texttt{MixedShimura.ZilberPink}.
+
+Layer~4 makes the finiteness statements explicit. Each of its main theorems takes \texttt{KeepCondition} as its single arithmetic input:
+\begin{itemize}[leftmargin=1.6em]
+  \item the Ackermann weight bounds of Conjuncts~3 and~4 come from \texttt{TopTheory.rootAckCondition} (file \texttt{P/PureShimuraVarieties/ChebotarevInputs/CardEqGenus.lean}) and \texttt{MixedShimuraBounds.J.rootInProof\_2} (file \texttt{CanonicalModels/MidElim.lean});
+  \item the pure model and height bounds of Conjuncts~5 and~6, with their iterated towers and powers $D^{1/e}$, come from \texttt{TopTheory.rootInProof\_5} and \texttt{rootInProof\_6} (files \texttt{TopTheoryLemmas.lean} and \texttt{FoundationsLemmas.lean} in \texttt{ModelsAndOptimalHeights});
+  \item the mixed height bounds of Conjunct~7 come from \texttt{MixedShimuraBounds.J.rootInProof} (file \texttt{CutOutByForms/AckMonoLeftOpt.lean}).
+\end{itemize}
+
+Layer~5 (\texttt{P/ZilberPink/Assembly/\{ZilberPink,EffectiveBounds,Heights\}.lean}) instantiates \texttt{KeepCondition} with \texttt{ContinuousOnLogInductionOnPrimesTheory.both}, and the two thin bridge files \texttt{Statements/ZilberPink\-Conjecture\-Definitions.lean} (\texttt{AtypFinite\-AtypicalTheory.iff}) and \texttt{Statements/ZilberPink\-Heights\-Definitions.lean} (\texttt{BodyAnyModel\-BoundsTheory.of}) identify the internal definitions with the published statements to discharge \texttt{ZilberPink\-ConjectureProofC.theoremProved} and \texttt{ZilberPink\-HeightsProofC.theoremProved}.
+
+\subsection{Size, imports, and names}
+\label{subsec:alp-scale}
+
+In the readable edition~\cite{Alpoge2026} (commit \texttt{d4095ece}), \texttt{projects/15-zilber-pink/src/} contains 12,611 Lean files totaling 1,886,881 lines. We traced the transitive import closures from the source files; the module and line counts agree exactly with those in Andrew Sutherland's verification report~\cite{Sutherland2026}:
+\begin{itemize}[leftmargin=1.6em]
+  \item \texttt{Statements.ZilberPinkConjectureProvedC} imports \textbf{12,518} project modules (\textbf{1,877,202} lines of Lean);
+  \item \texttt{Statements.ZilberPinkHeightsProvedC} imports \textbf{12,525} project modules (\textbf{1,876,058} lines of Lean);
+  \item Their union is \textbf{12,590} modules (\textbf{1,884,333} lines), of which \textbf{12,453} modules (\textbf{1,868,927} lines, over 99\%) are shared by both targets; only 65 modules are exclusive to \texttt{ZilberPinkConjectureProvedC} and 72 to \texttt{ZilberPinkHeightsProvedC}.
+  \item The remaining 21 files are unimported by either Zilber--Pink proof file; they include \texttt{src/Main.lean}, which states and proves the classical $abc$ conjecture (\texttt{coprimeLeRadical}) from the shared framework.
+\end{itemize}
+
+The five layers of Figure~\ref{fig:alp-arch} are not visible as such in the import graph. Of the 12,590 imported modules, 4,638 (635,339 lines, 34\% of the total) lie in directories the figure does not name, such as \texttt{P/AbcPolynomialMethod}, \texttt{P/ResidueGeometry}, \texttt{P/NumberFieldHouses}, and \texttt{P/FaltingsHeightBounds}. Imports also run against the arrows: for example, 235 imports go from Layer~2 to Layer~4 directories, and the file proving \texttt{PureShimuraProof.t3Impl} already imports 373 Layer~4 modules, directly or indirectly.
+
+The original 12~December 2026 release used coded identifiers (\texttt{w701488}, \texttt{P.M00010}). In the readable edition, names for 2,193 declarations, namespaces, and fields were chosen individually: 504 are the names used in the published statements, and the others were chosen by reading the declaration and its use. All remaining identifiers carry machine-made dictionary words, which can name unrelated objects in different namespaces. A small number of proofs were also edited, without changing any statement~\cite{Alpoge2026}. The machine-made names are labels, not descriptions~\cite{Sutherland2026}, which is why we rely on types and imports.
 
 \subsection{Map to Lean declarations}
 \label{subsec:lean-map}
 
-Tables~\ref{tab:lean-oai} and~\ref{tab:lean-alp} map the key mathematical objects and theorems discussed in this article to their exact files and declarations in both Lean repositories~\LLean.
+Tables~\ref{tab:lean-oai} and~\ref{tab:lean-alp} map the key mathematical objects and theorems discussed in this article to their exact files and declarations in both Lean repositories. The files and names are those of the two sources; the descriptions of the mathematical role are ours.
 
 \begin{table}[t]
 \centering
@@ -115,7 +135,7 @@ Product Shimura data used internally for the repeated-fiber reduction (requires 
 Only model-existence interface in \texttt{openai/math} (free-level Siegel slices over $\QQbar$; far from a global \texttt{System}). \\
 \bottomrule
 \end{tabularx}
-\caption{Lean declaration map for OpenAI's development (\texttt{openai/math}, commit \texttt{25d68c07})~\LLean.}
+\caption{Lean declaration map for OpenAI's development (\texttt{openai/math}, commit \texttt{25d68c07}).}
 \label{tab:lean-oai}
 \end{table}
 
@@ -159,6 +179,6 @@ Conditional derivations: \texttt{t3Impl} proves \texttt{PureShimura.ZilberPink} 
 Explicit Ackermann weight bounds and projective-model height bounds for pure and mixed data, each from \texttt{KeepCondition}. \\
 \bottomrule
 \end{tabularx}
-\caption{Lean declaration map for Alpöge--anonymous--Claude (\texttt{15-zilber-pink}, commit \texttt{d4095ece})~\LLean.}
+\caption{Lean declaration map for Alpöge--anonymous--Claude (\texttt{15-zilber-pink}, commit \texttt{d4095ece}).}
 \label{tab:lean-alp}
 \end{table}

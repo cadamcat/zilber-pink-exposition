@@ -73,13 +73,8 @@
 \providecommand{\sourcepath}[1]{}
 \newcommand{\ezpcite}[2]{\cite[#1]{OpenAI2026Mixed}\sourcepath{EZP:#2}}
 \newcommand{\azpcite}[2]{\cite[#1]{OpenAI2026Abelian}\sourcepath{AZP:#2}}
-
-\newcommand{\lbl}[1]{\textup{[\textit{#1}]}}
-\newcommand{\LClassical}{\lbl{Classical}}
-\newcommand{\LPaper}{\lbl{Paper claim}}
-\newcommand{\LLean}{\lbl{Stated in the Lean source}}
-\newcommand{\LChecker}{\lbl{Reported by the checker}}
-\newcommand{\LInterp}{\lbl{Interpretation}}
+\newcommand{\ghcite}[2]{\cite[#1]{GuHuang2026}\sourcepath{GH:#2}}
+\newcommand{\docite}[2]{\cite[#1]{DillOttolini2026}\sourcepath{DO:#2}}
 
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\RR}{\mathbb{R}}
@@ -138,13 +133,15 @@
 \title{\textbf{The Zilber--Pink conjecture and the December 2026 proof claims}\\[0.35em]
 \large Formal statements, definitional equivalence, and proof architectures}
 \author{Yao Xu}
-\date{Version 1.0, 24 December 2026}
+\date{Version 1.2, 25 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In December 2026 two proof claims were announced for effective forms of the Zilber--Pink conjecture for mixed Shimura varieties: a 156-page manuscript and accompanying Lean~4 formalization by OpenAI (11 December 2026, preceded by a 44-page preprint on the abelian case over $\QQbar$ on 24 September 2026), and a Lean-only development by Levent Alpöge, an anonymous collaborator, and Claude (statements published 7 December 2026, proofs released 12 December 2026). MathDB records the Zilber--Pink conjecture (entry~\#316098) as open with solution reported, with the caveat that ``the recent claims may concern definitions not yet shown equivalent to the standard ones.'' MathDB asks for a proof for all semiabelian varieties and all mixed Shimura varieties. This exposition compares both formal statements with MathDB's formulation and lists the definitional gaps we found, saying for each what the literature supplies and what rests only on our own unrefereed sketch. It then surveys OpenAI's proof strategy and the structure of the Alpöge--anonymous--Claude Lean development as read from its source, and separates established literature, manuscript claims, Lean source statements, external checker reports, and mathematical interpretations. Our contribution is this exposition alone; we did not author, build, or kernel-check either proof.
+In December 2026 two groups claimed proofs of effective forms of the Zilber--Pink conjecture for mixed Shimura varieties. OpenAI released a 156-page manuscript (11 December 2026), with a Lean~4 formalization in its public repository; it had released a 44-page preprint on abelian varieties over $\QQbar$ on 24 September 2026. Levent Alpöge, an anonymous collaborator, and Claude published Lean statements on 7 December 2026 and Lean proofs of them on 12 December 2026, without a prose paper. MathDB asks for a proof for all semiabelian varieties and all mixed Shimura varieties. It records the conjecture (entry~\#316098) as open with a solution reported, and warns that ``the recent claims may concern definitions not yet shown equivalent to the standard ones.''
+
+This article writes out the formal statements of both claims in mathematical language and compares them with MathDB's formulation. We found seven gaps or subtleties. The most important are that neither Lean development states the semiabelian case, that OpenAI's Lean theorems assume a system of algebraic models which its repository does not construct, and that the statements of Alpöge, the anonymous collaborator, and Claude describe Shimura varieties through Lie lattices and automorphic forms, without a formal comparison with the usual definition. For each gap we say what the literature supplies and what rests only on our own unrefereed sketch. In our reading, the semiabelian case follows from the mixed Shimura case by a reduction that rests on two arXiv preprints. We then explain the ideas of OpenAI's proofs, following its manuscripts, and the structure of the other development, as read from its source. Andrew Sutherland reports that the latter was built and accepted by several proof checkers. Our contribution is this exposition alone: we did not write either proof, and we did not build or check either Lean development.
 \end{abstract}
 
 {\small
